@@ -78,10 +78,11 @@ module Cordes, chargé à la demande.
     L·(1 − cos θ0) avec sin θ0 = a/L, et vitesse en bas √(2·g·(chute +
     balancement)) ;
   - l'arc est dessiné en fin trait ;
-  - alerte « pendule dangereux » au-delà de 1,5 m d'amplitude (réglage à
-    confirmer), ou si l'arc heurte la structure (testé par la scène, l'arc
-    passe alors au rouge).
-- Double déviation : reprise sur deux ancrages par deux sangles de 0,6 m, la
+  - alerte « pendule dangereux » si l'arc heurte la structure ou un obstacle
+    (testé par la scène, l'arc passe alors au rouge), quelle que soit son
+    amplitude, qui reste affichée (Quentin, 03/12 : plus de seuil d'amplitude).
+- Double déviation : reprise sur deux ancrages par deux sangles de 0,6 m
+  (confirmé par Quentin le 03/12), la
   corde passant par leur point de réunion, pour que la rupture d'un élément
   soit couverte.
   - Effort 2·T·sin(δ/2), soit F / (2·cos(θ/2)) sur chaque ancrage.
@@ -214,9 +215,10 @@ et dans le vrai moteur.
 
 ## Questions pour Quentin
 
-- **Seuil du pendule dangereux** (1,5 m d'amplitude, réglable) : à confirmer.
-  Le contact de l'arc avec l'acier déclenche l'alerte quel que soit ce seuil.
-- **Sangles d'une double déviation** (0,6 m) : longueur à confirmer.
+- Pendule dangereux et sangles d'une double déviation : réponses de Quentin du
+  03/12. L'alerte ne dépend plus que du contact de l'arc, et les sangles de
+  0,6 m sont confirmées (retouches livrées avec le correctif Levage,
+  `docs/3d-fix-levage-vide/`).
 - **Arêtes** : la corde est tendue en ligne droite d'un point d'appui à
   l'autre. Une corde posée à plat sur un pont est tracée 10 cm au-dessus,
   depuis l'œil de son ancrage.
