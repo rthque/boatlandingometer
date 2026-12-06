@@ -99,6 +99,28 @@ Deux voies, au choix :
 - **Rendu à instant figé**, `/3D/` contre `/3D/test/`, scène seule et page
   entière : 0 pixel d'écart sur PC (1024 × 640) et sur téléphone (Pixel 7). Le
   plancher de bruit (`/3D/` contre `/3D/`) est aussi de 0 pixel.
-- **Parcours fonctionnel sur `/3D/`** : voir ci-dessous.
+- **Parcours fonctionnel sur `/3D/`**, PC (1280 × 800) et téléphone (Pixel 7),
+  sans erreur console :
+  - **barre de temps** : la tête de lecture suit le clic ;
+  - **Levage** :
+    - ActSafe sur la pivot bar : étape de descente, contrôle de hauteur du sac,
+      bouton de la swing gate ;
+    - sac au-dessus du vide : flèche tournée hors de la plateforme (30° sur PC,
+      29° sur téléphone) ; le sac descend sans se poser, jusqu'à 7,9 m (PC) et
+      8,0 m (téléphone) sous le pont en 10 s ;
+  - **Cordes v3** : l'exemple « cordes v3 », ses 7 étapes, jusqu'à la remontée
+    à l'ActSafe, avec ses alertes ;
+  - **ART** : drill A jusqu'à l'étape 5 sur 17 ;
+  - **Hélico (lot 18a)**, ouvert par le bouton hélicoptère du HUD (absent de la
+    barre d'actions, voir plus haut) :
+    - carte de réglages, décollage ;
+    - quelques secondes de vol : au clavier sur PC (manche, Espace), sans
+      commande sur téléphone ;
+    - fin du vol (Échap sur PC, bouton « Fin » au doigt sur téléphone), bilan,
+      fermeture ;
+  - **Secours du lot 14** : l'exemple de secours joue ses 19 étapes jusqu'à
+    « Brancard à bord ». « Piloter l'hélicoptère → » passe ensuite la main au
+    mode Hélico : les Cordes se ferment, la carte de réglages s'ouvre ;
+  - fermeture de chaque fonction.
 
 Captures : jointes à la PR dans la conversation, jamais dans le dépôt.
