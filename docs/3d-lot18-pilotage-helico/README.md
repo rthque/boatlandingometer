@@ -4,7 +4,8 @@ Demande de Quentin du 03/12, première des deux PR du lot 18. Livré sur
 `/3D/test/` seulement. Cette PR couvre le vol : modèle de vol, vent, CTV en
 route, guidage par le treuilliste, alertes, caméras, bilan. Le treuillage
 lui-même (câble, crochet, pendule, procédure du lot 14, chocs au pont) est la
-PR 18b, après avis sur le ressenti du vol.
+PR 18b, après avis sur le ressenti du vol. Elle est décrite à la fin de ce
+document (« Lot 18b : le treuillage »).
 
 ## Ce que fait le mode
 
@@ -290,6 +291,366 @@ fondation à l'écran, d'où une image moins chère que la vue de base.
 
 - L'effet de sol est une borne haute ; le souffle du rotor ne pousse ni la mer
   ni le CTV (seul le disque sur l'eau le montre).
-- Pas de treuil, de câble ni de crochet : c'est la PR 18b.
+- Treuil, câble et crochet : voir la 18b, plus bas.
 - Le comportement de l'hélicoptère est celui d'un modèle simplifié, réglé sur
   des ordres de grandeur ; le ressenti est à juger par Quentin avant la 18b.
+
+# Lot 18b : le treuillage
+
+Suite du plan validé le 04/12, demandée le 06/12. Livré sur `/3D/test/`
+seulement. Le vol de la 18a ne change pas. Le treuilliste à la porte manœuvre
+maintenant le treuil, et la victime monte jusqu'à bord.
+
+## Ce qui se passe une fois « Stable, en position »
+
+Le treuilliste reste à la porte et manœuvre le treuil. Un sauveteur descend
+au câble. Le lot 14 appelait « treuilliste » l'homme au câble ; la Marine
+distingue les deux rôles, et le mode aussi.
+
+1. **Crochet seul vers le pont.** « Je descends le crochet », avec la hauteur
+   qui reste.
+2. **Décharge électrostatique** au premier contact du crochet avec le pont :
+   étincelle, puis « Crochet au pont, décharge ». Le câble est laissé mou
+   pendant 2 s.
+3. **Remontée du crochet** à la porte, puis « Sauveteur au crochet » (6 s).
+4. **Descente du sauveteur**, puis « Sauveteur au pont ».
+5. **Élingage du brancard** : 25 s, simplifié. Le câble est gardé mou et suit
+   le pont qui monte et descend.
+6. **Hissage** : « Brancard accroché, on hisse ».
+   - Le mou est repris lentement, puis le brancard quitte le pont.
+   - Le treuil monte au plus à 0,76 m/s en charge, lentement près de la porte.
+7. **« Brancard à la porte »**, puis **« À bord »**. Le vol se termine 3 s plus
+   tard sur le bilan.
+
+Le treuil va vite en pleine course et lentement (0,3 m/s) à moins de 3 m du
+pont ou de la porte.
+
+### Les limites du treuilliste
+
+Elles valent pendant tout ce qui pend hors de la porte ou repose sur le pont.
+
+- **Écart de plus de 2,5 m** au point, ou **câble à plus de 15°** : « Stop
+  treuil ». Le treuil s'arrête. Il repart 2 s après le retour dans les limites.
+  - Pendant l'élingage, on lit « On attend », et le chrono de l'élingage
+    s'arrête.
+- **Écart de plus de 5 m**, ou **câble à plus de 25°** : « On remonte ».
+  - Le crochet remonte à la porte ; le sauveteur ou le brancard remontent à
+    5 m au-dessus du pont.
+  - Pendant le hissage, celui-ci continue.
+  - On ne reprend qu'après 3 s dans les limites et un nouveau « Stable, en
+    position ».
+- À portée de la porte (moins de 2 m de câble en plus de sa longueur rangée),
+  la charge est rentrée quel que soit l'angle : un câble court penche vite, et
+  il n'y a plus rien à arrêter. Aucun « Stop treuil » après « Brancard à la
+  porte ».
+- Ses appels passent devant ceux du pilote pendant 2,5 s. Ensuite, le guidage
+  (« droite 1 ») reprend. Pendant un arrêt, les deux s'affichent ensemble :
+  « Stop treuil · droite 2 ».
+
+## Le câble et le crochet
+
+Le crochet est une masse au bout d'un câble de longueur variable, accroché à
+la tête du bras de treuil. Le câble ne s'allonge jamais au-delà de ce qui est
+déroulé. Il peut se détendre, quand la charge repose sur quelque chose.
+
+- **Ce qui pend** :
+
+  | Charge                | Masse  | Prise au vent (travers / dessus) |
+  | --------------------- | ------ | -------------------------------- |
+  | Crochet seul          | 12 kg  | 0,03 / 0,03 m²                   |
+  | Sauveteur             | 100 kg | 0,6 / 0,35 m²                    |
+  | Sauveteur et brancard | 210 kg | 1,1 / 1,6 m²                     |
+
+  La prise au vent est une surface multipliée par son coefficient de traînée.
+  Toutes ces valeurs sont estimées, sauf la masse du brancard (9,1 kg, lot 12).
+
+- **Le vent** à la hauteur de la charge, rafales comprises.
+- **Le souffle du rotor** :
+  - il descend à deux fois la vitesse induite sous le disque (environ 23 m/s) ;
+  - il s'efface au-delà du rayon et est emporté sous le vent en descendant ;
+  - près du pont ou de la mer, il s'étale à l'horizontale ;
+  - ses remous poussent la charge de côté.
+- **Les mouvements de l'hélico** : le haut du câble suit la tête du bras.
+- **La charge tire sur l'hélico** tant qu'elle pend, câble tendu. Il s'enfonce
+  quand le brancard quitte le pont : il faut un peu plus de collectif.
+  Espace (et le double appui) en tient compte.
+
+Contrôles faits par les tests :
+
+- en air calme, la période est 2π√(L/g) ;
+- dans un vent régulier, le câble penche de la traînée sur le poids ;
+- l'oscillation s'amortit lentement.
+
+## Contacts et chocs
+
+Chaque contact est signalé avec sa vitesse, c'est-à-dire la vitesse à laquelle
+la charge et ce qu'elle touche se rapprochent.
+
+- **Ce qui touche** : le crochet, le sauveteur ou le brancard.
+- **Contre quoi** :
+  - le pont ;
+  - le bastingage et ce qui dépasse du pont de plus de 35 cm ;
+  - la mer ;
+  - l'hélicoptère : le flanc de la cabine, près de la porte.
+- **Choc** au-delà de 1 m/s (estimé).
+- **Le pont qui monte sous le crochet** : avec la houle, le pont rattrape le
+  crochet. La vitesse du contact est alors celle du pont, plus celle du
+  crochet qui descend. Le câble se détend. Quand le pont redescend, le câble
+  se retend d'un coup : c'est un « à-coup », compté dans le bilan s'il a été
+  mou au moins 0,2 s et se retend à plus de 0,5 m/s. Le crochet rangé sous le
+  bras, qui bat contre la cabine en vol, n'est pas compté.
+- Sur le pont, la charge suit le pont et ne le quitte que s'il redescend plus
+  vite qu'elle ne tombe. Frottement sec : elle tient tant que la poussée du
+  vent et du souffle reste sous 0,5 g (bottes ou brancard sur pont mouillé,
+  estimé), et glisse au-delà ; un câble tendu peut encore la traîner. Un
+  sauveteur tient ainsi dans 22 m/s de vent et glisse dans 45 m/s. Avant
+  cela, le frottement était une simple traînée vers la vitesse du pont : par
+  vent fort, le sauveteur dérivait lentement jusqu'au bastingage.
+- La charge repose sur la hauteur moyenne de ce qui est sous son empreinte :
+  un brancard à cheval sur le bastingage penche au lieu de rester à plat à sa
+  hauteur. Elle touche le bastingage dès qu'un point de l'empreinte est
+  dessus.
+- Une charge passée sous le niveau du pont n'est plus portée par une surface
+  qui la dépasse de plus de 60 cm : elle a glissé hors du bord et pend le long
+  de la coque, sans être remise d'un coup sur le bastingage. Le vent fort l'a
+  montré : sans cette règle, un brancard passé de l'autre côté remontait de
+  3,8 m d'une image à l'autre, compté comme un choc à 3,9 m/s. Sur le pont, le
+  bastingage arrête toujours la charge : un premier essai qui appliquait la
+  règle partout laissait le sauveteur, poussé par le câble, traverser le
+  bastingage et tomber à la mer.
+- Un nouveau contact demande que la charge ait quitté son appui au moins
+  0,25 s. Posée sur un bord inégal, elle ne compte pas un contact à chaque
+  secousse.
+
+## Alerte d'angle du câble
+
+« Angle du câble : plus de 15° (à confirmer) ». Le seuil est le même que
+l'arrêt du treuil. Le panneau affiche l'angle en continu, avec une barre qui
+passe au rouge au-delà de 15°.
+
+## Ce que montre le panneau
+
+Sous les instruments, une bande « Treuil » :
+
+- l'étape en cours, et s'il est arrêté ou en remontée ;
+- le câble déroulé et le sens du treuil ;
+- l'angle du câble ;
+- la hauteur de la charge au-dessus du pont ;
+- le dernier contact, pendant 4 s.
+
+## Bilan
+
+À la fin, le bilan du vol de la 18a, plus une partie « Treuillage » :
+
+- la durée, du premier tour de treuil à « À bord », ou « non terminé » ;
+- l'angle maximal du câble ;
+- les contacts du crochet, du sauveteur et du brancard : nombre et vitesse
+  maximale, chaque choc détaillé ;
+- les arrêts du treuil, les remontées et les à-coups du câble.
+
+Quand le brancard est à bord, le titre devient « Brancard à bord · bilan ».
+
+## La houle sous le pont : à moins de 300 m de l'éolienne
+
+La mer physique de la scène (lot 9) ne porte la houle qu'autour de la
+fondation : chaque vague s'efface au-delà d'une portée liée à la finesse de la
+grille de mer. Mesuré sur le spectre d'une mer de Hs 3 m, la hauteur
+significative équivalente vaut 3,0 m à la fondation, 2,8 m à 100 m, 1,8 m à
+200 m, 0,55 m à 300 m, et zéro au-delà de 400 m.
+
+Le CTV de la 18a part à 500 m par défaut, et en route lente il s'éloigne
+encore : son pont ne bouge plus quand le treuillage commence. Le vent, les
+rafales et la turbulence restent, pas la houle.
+
+Pour treuiller sur un pont qui bouge, la carte de réglages propose maintenant
+100 et 150 m, et le dit : « La houle de la scène s'éteint vers 300 m de
+l'éolienne : pour un pont qui bouge, CTV à 100–200 m, en dérive. » En dérive,
+le CTV part au vent de l'éolienne et dérive vers elle (placement de la 18a) :
+par vent fort, partir de 300 m.
+
+Étendre la houle physique au large toucherait la scène de base ; ce n'est pas
+fait ici.
+
+## Vue treuilliste
+
+La caméra de la porte regarde le câble, le crochet, le sauveteur et le
+brancard d'en haut, avec le pont en dessous. Le brancard est dessiné sur le
+pont dès le décollage, au point visé.
+
+## Sources et statut des valeurs du treuil
+
+| Valeur                                                                                          | Statut            | Origine                                                                                                                                                  |
+| ----------------------------------------------------------------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Câble de 88 m                                                                                   | sourcée en second | catalogue d'un treuil de sauvetage électrique monté sur la famille Dauphin, consulté par une copie en ligne, à confirmer contre la fiche du constructeur |
+| Déroulement 1,4 m/s, enroulement 1,4 m/s à vide et 0,76 m/s à 272 kg                            | sourcée en second | même catalogue ; un autre constructeur annonce des ordres de grandeur voisins (0,8 m/s à 272 kg, 1,27 m/s à 136 kg)                                      |
+| Accélération du treuil 0,8 m/s², 0,3 m/s à moins de 3 m du pont ou de la porte                  | estimée           | ralenti d'approche usuel, sans chiffre trouvé                                                                                                            |
+| Arrêt du treuil au-delà de 2,5 m d'écart ou de 15° de câble ; remontée au-delà de 5 m ou de 25° | à confirmer       | l'écart reprend la bande de stationnaire de la 18a ; aucun angle limite chiffré trouvé (les constructeurs parlent seulement d'angle de câble excessif)   |
+| Masses et prises au vent du crochet, du sauveteur, du brancard chargé                           | estimées          | sauf le brancard vide, 9,1 kg (lot 12)                                                                                                                   |
+| Décharge au premier contact, 2 s de câble mou ; sauveteur au crochet 6 s ; élingage 25 s        | estimées          | procédure du lot 14, durées simplifiées                                                                                                                  |
+| Choc au-delà de 1 m/s ; à-coup : câble mou au moins 0,2 s puis retendu à plus de 0,5 m/s        | estimés           |                                                                                                                                                          |
+| Souffle du rotor : deux fois la vitesse induite sous le disque, étalement près de la surface    | estimé            | théorie de la quantité de mouvement, vitesse induite de la 18a                                                                                           |
+
+## Taille
+
+Module vol chiffré à la demande : 85 131 octets pour un plafond de 100 000
+(51 517 en 18a). Les autres modules et plafonds ne bougent pas, et rien de plus
+n'est chargé avant le clic sur « Hélico ».
+
+## Le bouton « Hélico » arrive avec ce lot
+
+Le build de la 18a publié sur `/3D/test/` (celui de `main` au départ de cette
+branche) n'avait pas le bouton « Hélico » dans la barre d'actions, alors que la
+note de la 18a le décrit : son runtime avait été scellé avant l'ajout du bouton.
+Le bouton y est dans ce build, à côté de « ART ». C'est la seule différence de
+l'interface au repos (voir « Scène de base » plus bas).
+
+## Preuves
+
+Banc local en rendu logiciel, sans GPU. Les captures sont transmises dans la
+conversation de la tâche, pas dans le dépôt. Tous les hélitreuillages sont
+volés par le pilote d'essai de la 18a, dans le moteur réel, avec le module de
+ce lot ; le treuilliste est celui du module, sans aide.
+
+### Tests et build
+
+- Tests de la source privée : 335/335, dont 14 pour ce lot.
+  - Pendule : période en air calme, inclinaison sous un vent régulier,
+    amortissement lent, câble jamais plus long que ce qui est déroulé.
+  - Descente au rythme du treuil, sans mou ni à-coup, avec ou sans
+    balancement.
+  - Le pont qui monte sous le crochet : contact à la vitesse de rencontre,
+    câble mou, puis à-coup quand le pont redescend.
+  - Souffle du rotor : environ deux fois la vitesse induite sous le disque,
+    rien loin du disque, emporté sous le vent, étalé près de la surface.
+  - Procédure complète, arrêts et remontées, reprise après « Stable, en
+    position », rentrée près de la porte sans arrêt.
+  - Contacts sur un bord inégal comptés une fois ; charge passée hors du bord
+    laissée le long de la coque ; frottement sec sur le pont.
+  - Bilan, contacts contre la cabine, câble déroulé, traction sur l'hélico et
+    collectif de stationnaire qui la porte.
+- Anciens projets : les tests du lot 14 (projets enregistrés à l'ancien
+  format, rouverts et rejoués) et de la 18a (réglages anciens ou mal formés
+  ramenés aux valeurs du lot 14) sont inchangés et au vert. Le treuillage
+  n'ajoute rien à ce qui est enregistré.
+- `npm run lint` : 0 erreur. `npm run build` OK, `dist/3D` identique à
+  `public/3D`.
+- Coffre : seule l'entrée `runtime` change. Archive `source-3d` : même coffre,
+  seuls l'IV et la taille changent. Restaurée puis reconstruite, elle redonne
+  le contenu déchiffré de ce `/3D/test/` à l'identique (code et ressources).
+- Aucun fichier en clair, mot de passe absent du dépôt.
+
+### Scène de base
+
+Rendu à instant figé, interface masquée, build scellé de `main` contre celui
+de ce lot. Le plancher `main` contre `main` vaut 0 pixel.
+
+| Écran     | Module jamais ouvert | Module ouvert puis fermé |
+| --------- | -------------------- | ------------------------ |
+| PC        | 0 pixel              | 0 pixel                  |
+| Téléphone | 0 pixel              | 0 pixel                  |
+
+Interface : seule la bande de la barre d'actions change, par le bouton
+« Hélico ».
+
+### Hélitreuillages de bout en bout
+
+CTV en dérive, point sur le pont avant, cap de 240°. Chaque vol va du
+décollage au bilan « Brancard à bord ».
+
+| Cas           | Mer et vent                                | Départ du CTV | Houle du pont | À bord | Treuillage | Angle maximal |
+| ------------- | ------------------------------------------ | ------------- | ------------- | ------ | ---------- | ------------- |
+| Houle moyenne | Hs 1,5 m, 7 s, vent 8 m/s                  | 150 m         | ±0,77 m/s     | 220 s  | 2 min 03   | 5°            |
+| Forte houle   | Hs 3 m, 7 s, vent 6 m/s                    | 100 m         | ±1,6 m/s      | 204 s  | 1 min 56   | 10°           |
+| Vent fort     | Hs 2,5 m, 8 s, vent 18 m/s, rafales fortes | 300 m         | ±0,97 m/s     | 222 s  | 2 min 07   | 17°           |
+
+- **Houle moyenne** : crochet au pont à 1,0 m/s (le pont montait à 0,76 m/s),
+  sauveteur au pont à 0,3 m/s, brancard hissé sans toucher le bastingage ;
+  aucun arrêt, un à-coup.
+- **Forte houle, le pont qui monte sous le crochet** : à 101,5 s, le treuil
+  ralentit à 0,3 m/s à l'approche du pont, et le pont monte à 0,93 m/s. Le
+  contact se fait à 1,48 m/s, signalé « Crochet contre le pont : 1,5 m/s
+  (choc) », avec la décharge. Le sauveteur touche ensuite à 1,2 m/s (pont
+  montant à 0,76 m/s), le brancard frôle le bastingage à 0,6 m/s en quittant
+  le pont. Aucun arrêt, deux à-coups.
+- **Vent fort** : un « Stop treuil » pendant la descente du sauveteur, deux
+  alertes d'angle du câble (1,2 s en tout), le sauveteur pose contre le
+  bastingage à 0,9 m/s ; crochet au pont à 1,1 m/s. Aucun à-coup.
+- Aucune erreur console sur les trois vols. La vue treuilliste montre le
+  câble, le crochet, le sauveteur et le brancard pendant les descentes et le
+  hissage.
+
+Ce passage a trouvé trois défauts, corrigés avant ces mesures :
+
+- un brancard passé hors du bord était remis d'un coup sur le bastingage
+  (choc fictif à 3,9 m/s) ;
+- le premier correctif laissait le sauveteur traverser le bastingage depuis le
+  pont ;
+- la vraie cause : sur le pont, le frottement était une traînée, et la charge
+  dérivait lentement sous le vent et le souffle jusqu'au bastingage.
+
+### Téléphone, au tactile
+
+Vrais touchers à plusieurs doigts, réglages par défaut (houle moyenne, CTV à
+500 m) : 583 gestes sur le manche, 233 sur le levier de collectif (dont un
+double appui), 82 sur les pédales. Le treuilliste enchaîne toute la
+procédure ; « Brancard à bord » à 4 min 08, treuillage 2 min 17, angle
+maximal 13°, aucun arrêt, aucune erreur console. La vue treuilliste au
+téléphone montre le brancard hissé, câble et sauveteur compris, avec les
+commandes tactiles en place.
+
+### Parcours dans l'app scellée (PC)
+
+Connexion par mot de passe, bouton « Hélico » de la barre, réglages (100 et
+150 m proposés, avec la note sur la houle), décollage, commandes clavier et
+caméras, bilan, fermeture sans reste. Puis module Cordes : l'exemple de
+secours du lot 14 est rejoué sur ses 19 étapes, et le bouton « Piloter
+l'hélicoptère → » ouvre le vol. Aucune erreur console.
+
+### Perfs
+
+Banc logiciel : les millisecondes ne valent que pour comparer entre elles. Le
+moteur ne change pas dans ce lot. Mesure dans le moteur, avec le module de ce
+lot ouvert, CTV en dérive à 150 m, houle moyenne. Appels de dessin et
+triangles au plus haut sur quatre images, temps moyen sur 40 images, un seul
+passage.
+
+| Écran     | Mesure                            | Appels | Triangles | ms / image |
+| --------- | --------------------------------- | ------ | --------- | ---------- |
+| PC        | scène de base                     | 172    | 1 514 508 | 873        |
+| PC        | module ouvert, réglages           | 168    | 1 510 764 | 853        |
+| PC        | module ouvert, stationnaire       | 138    | 434 252   | 566        |
+| PC        | treuillage, sauveteur en descente | 142    | 442 436   | 593        |
+| PC        | treuillage, brancard en montée    | 70     | 348 966   | 759        |
+| Téléphone | scène de base                     | 172    | 1 516 428 | 336        |
+| Téléphone | module ouvert, réglages           | 174    | 1 518 300 | 350        |
+| Téléphone | module ouvert, stationnaire       | 126    | 410 724   | 160        |
+| Téléphone | treuillage, sauveteur en descente | 130    | 419 132   | 164        |
+| Téléphone | treuillage, brancard en montée    | 132    | 421 088   | 164        |
+
+- Le câble, le crochet, le sauveteur et le brancard coûtent 4 à 6 appels de
+  dessin et environ 8 000 à 10 000 triangles. Au téléphone, cela fait 4 ms de
+  plus, dans le bruit.
+- Le treuillage reste moins cher que la scène de base.
+- Sur PC, la mesure de la montée tombe sur un cadrage où la coque du CTV
+  remplit un tiers de l'écran : moins d'appels, mais plus de pixels à
+  peindre, ce qui pèse probablement en rendu logiciel. Au téléphone, le même
+  moment ne coûte rien de plus que le stationnaire.
+- Les chiffres de la scène de base diffèrent de ceux de la 18a parce que les
+  réglages du banc diffèrent (houle, taille d'écran). Le moteur est inchangé.
+
+## Limites connues
+
+- La houle de la scène s'éteint à 300–400 m de l'éolienne : au-delà, le pont
+  ne bouge plus et le treuillage se fait sur un pont immobile. Pour un pont
+  qui bouge, CTV à 100–200 m, en dérive.
+- En dérive, le CTV avance vers l'éolienne : par vent fort, partir de 300 m,
+  sinon l'hélicoptère finit trop près de la fondation pendant le treuillage.
+- Le choc d'une charge contre la coque, sur le côté, n'est pas modélisé : une
+  charge passée hors du bord pend le long de la coque sans la toucher.
+- L'élingage du brancard est une attente de 25 s, sans geste détaillé du
+  sauveteur ; la décharge est une étincelle et 2 s de câble mou.
+- Les angles limites du câble (15° et 25°), le seuil de choc (1 m/s) et
+  l'adhérence sur le pont (0,5 g) sont à confirmer ; le treuilliste ne fait
+  que des gestes simples (arrêt, reprise, remontée), pas de guidage fin de la
+  charge à la main.
+- Le comportement du câble et du treuilliste est à juger par Quentin.
