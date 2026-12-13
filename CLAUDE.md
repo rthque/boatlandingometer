@@ -58,6 +58,13 @@ anglais) décrit le site principal 2D.
   `dist/3D` identique à `public/3D`).
 - Build scellé vérifié : coffre inchangé hors entrée `runtime`, aucun
   fichier en clair, connexion par mot de passe OK, aucune erreur console.
+- Build conforme à la source, dans chaque PR qui touche `/3D/test/` ou
+  `source-3d/` : restaurer l'archive de la branche dans un dossier neuf,
+  reconstruire, et comparer le contenu déchiffré à celui de `/3D/test/`
+  (`bench/compare-runtime.mjs` : modules, styles, entrée et ressources
+  identiques). C'est ce qui prouve que le site publié est bien celui de la
+  source archivée ; au lot 18a, le build publié n'avait pas le bouton
+  « Hélico » que la source avait.
 - Non-régression proportionnée au risque : une capture pour une petite
   retouche ; pour tout changement de rendu, comparaison au pixel près
   (avec plancher de bruit `main` contre `main`) et perfs avant/après.
@@ -219,6 +226,8 @@ existent, ne fusionne que la plus récente et supprime les autres.
 - Après une interruption ou un compactage, ne pas refaire une preuve déjà
   obtenue : reprendre là où elle s'est arrêtée.
 - Mesures de perf : un seul tour final, sauf écart douteux à confirmer.
+- Pendant un lot, attendre ses tâches en arrière-plan (builds, bancs, tests)
+  sans s'arrêter ni rendre la main ; ne s'arrêter qu'une fois la PR ouverte.
 - Le banc local (rendu logiciel, sans GPU) peut dépasser le délai de 3 s du
   premier rendu et retomber en 2D, `main` compris : allonger ce délai dans le
   banc seulement, jamais dans l'app.
