@@ -34,6 +34,13 @@ env:
   # /test/. Re-run this workflow (Actions -> Deploy to GitHub Pages -> Run
   # workflow) to pick the branch's new head up.
   TEST_REF: ${{ github.event.inputs.test_ref || 'claude/repo-audit-xq6hvv' }}
+  # Site taken offline (Quentin's request, December 2026): the site is still
+  # built and checked as usual, but what is published is the page in offline/
+  # alone, for every address (its 404.html answers all the others: /3D/, /3d/,
+  # /test/...). To put the site back online, set this to "false" (or revert the
+  # PR that set it) and let the workflow run. The Pages setting and its custom
+  # domain are left as they are.
+  SITE_OFFLINE: "true"
 
 jobs:
   build:
@@ -112,6 +119,15 @@ jobs:
             exit 1
           fi
           echo "Root site unchanged: $(wc -l < /tmp/root-after.sha256) files, identical hashes." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish the offline page instead of the site
+        if: env.SITE_OFFLINE == 'true'
+        run: |
+          rm -rf dist
+          mkdir dist
+          cp offline/index.html offline/404.html dist/
+          cp public/CNAME dist/ 2>/dev/null || true
+          echo "🛑 **Site offline** — only the page in offline/ was published (SITE_OFFLINE)." >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-pages-artifact@v3
         with:
