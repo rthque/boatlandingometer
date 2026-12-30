@@ -113,6 +113,24 @@ jobs:
           fi
           echo "Root site unchanged: $(wc -l < /tmp/root-after.sha256) files, identical hashes." >> "$GITHUB_STEP_SUMMARY"
 
+      # --- offline switch ------------------------------------------------
+      # While hors-ligne.html exists at the repo root, the whole domain (root,
+      # /test/, /3D/, /3D/test/) is replaced by that one page, also served as
+      # 404.html so every other address shows it too. The app is still linted
+      # and built above, so main stays checked. Delete the file to put the
+      # site back online.
+      - name: Offline switch
+        run: |
+          if [ -f hors-ligne.html ]; then
+            rm -rf dist
+            mkdir dist
+            cp hors-ligne.html dist/index.html
+            cp hors-ligne.html dist/404.html
+            cp public/favicon.ico public/CNAME dist/
+            echo "::notice::Site OFFLINE: hors-ligne.html is published in place of the whole site."
+            echo "🔌 **Site hors ligne** — seule \`hors-ligne.html\` est publiée. Supprimer ce fichier pour remettre le site en ligne." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

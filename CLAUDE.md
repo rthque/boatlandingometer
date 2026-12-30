@@ -1308,6 +1308,20 @@ Push to `main` → `.github/workflows/deploy.yml` runs lint + build and publishe
 `dist/` to GitHub Pages. Nothing else to do; there is no deploy token or
 third-party account involved.
 
+### The offline switch
+
+**While `hors-ligne.html` exists at the repo root, the site is offline.** The
+deploy still lints and builds everything, then its last build step replaces
+the whole artifact with that one page — as `index.html` and `404.html`, so the
+root, `/test/`, `/3D/`, `/3D/test/` and any other address all show it. Delete
+the file on `main` and the next deploy publishes the full site again; nothing
+else was changed to take it down.
+
+It is a file in the repo rather than turning Pages off in Settings because
+that would also drop the custom domain, which then has to be re-entered and
+its HTTPS certificate re-issued. If a pushed change seems not to reach the
+site, check for this file first.
+
 ### The /test/ sub-site
 
 `https://boatlandingometer.info/test/` is a second copy of the app, built from

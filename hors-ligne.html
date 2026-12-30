@@ -1,0 +1,70 @@
+<!doctype html>
+<!--
+  Interrupteur « hors ligne ».
+
+  Tant que ce fichier existe à la racine du dépôt, le déploiement
+  (.github/workflows/deploy.yml) ne publie que cette page, à la place de tout
+  le site : racine, /test/, /3D/ et /3D/test/. Toute autre adresse affiche la
+  même page (elle sert aussi de 404.html).
+
+  Remettre le site en ligne : supprimer ce fichier sur main. Le déploiement
+  suivant republie le site complet, comme avant.
+-->
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Boatlandingometer — hors ligne</title>
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family:
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        background: #eef2f5;
+        color: #1d2733;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #0e1620;
+          color: #d8e0e8;
+        }
+      }
+      main {
+        padding: 2rem 1.5rem;
+        max-width: 28rem;
+        text-align: center;
+        line-height: 1.5;
+      }
+      h1 {
+        font-size: 1.4rem;
+        margin: 0 0 1rem;
+      }
+      p {
+        margin: 0.4rem 0;
+      }
+      .en {
+        opacity: 0.7;
+        margin-top: 1.2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Boatlandingometer</h1>
+      <p>Le site est temporairement hors ligne.</p>
+      <p class="en" lang="en">This site is temporarily offline.</p>
+    </main>
+  </body>
+</html>
