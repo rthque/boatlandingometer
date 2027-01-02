@@ -115,18 +115,28 @@ jobs:
 
       # --- offline switch ------------------------------------------------
       # While hors-ligne.html exists at the repo root, the whole domain (root,
-      # /test/, /3D/, /3D/test/) is replaced by that one page, also served as
+      # /test/, /3D/, /3D/test/) is replaced by that one blank page, served as
       # 404.html so every other address shows it too. The app is still linted
       # and built above, so main stays checked. Delete the file to put the
       # site back online.
       - name: Offline switch
         run: |
           if [ -f hors-ligne.html ]; then
+            # The page must show nothing: no text, image, script or tab icon,
+            # an empty title, and an empty body once comments are removed.
+            page=$(perl -0pe 's/<!--.*?-->//gs' hors-ligne.html)
+            body=$(printf '%s' "$page" | perl -0ne 'print $1 if /<body[^>]*>(.*?)<\/body>/s' | tr -d '[:space:]')
+            if [ -n "$body" ] \
+              || printf '%s' "$page" | grep -qiE '<(script|img|svg|picture|video|iframe|object|embed|link)\b' \
+              || ! printf '%s' "$page" | grep -qiE '<title>[[:space:]]*</title>'; then
+              echo "::error::hors-ligne.html must be a blank page (empty body and title, no script, image or icon)."
+              exit 1
+            fi
             rm -rf dist
             mkdir dist
             cp hors-ligne.html dist/index.html
             cp hors-ligne.html dist/404.html
-            cp public/favicon.ico public/CNAME dist/
+            cp public/CNAME dist/
             echo "::notice::Site OFFLINE: hors-ligne.html is published in place of the whole site."
             echo "🔌 **Site hors ligne** — seule \`hors-ligne.html\` est publiée. Supprimer ce fichier pour remettre le site en ligne." >> "$GITHUB_STEP_SUMMARY"
           fi
