@@ -1317,6 +1317,15 @@ root, `/test/`, `/3D/`, `/3D/test/` and any other address all show it. Delete
 the file on `main` and the next deploy publishes the full site again; nothing
 else was changed to take it down.
 
+The page is **entirely blank**, and white even in dark mode (`color-scheme:
+light`, `#fff` on `html` and `body`): no text, no image, no script, an empty
+title and no tab icon. All it keeps is the invisible part — doctype, charset,
+viewport, noindex — and the HTML comments that explain the switch. The step
+checks this before publishing and fails the deploy if the page would show
+anything: a non-empty body or title once comments are stripped, or any
+`script`, `img`, `svg`, `link` and the like. It publishes `CNAME` beside the
+page and nothing else.
+
 It is a file in the repo rather than turning Pages off in Settings because
 that would also drop the custom domain, which then has to be re-entered and
 its HTTPS certificate re-issued. If a pushed change seems not to reach the
